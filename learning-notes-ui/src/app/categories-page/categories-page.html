@@ -1,0 +1,54 @@
+<div class="status" *ngIf="statusMessage">{{ statusMessage }}</div>
+
+<div class="dashboard">
+  <section class="panel">
+    <h2>Catégories</h2>
+    <form class="inline-form" (ngSubmit)="addCategory()">
+      <input [(ngModel)]="newCategoryName" name="categoryName" placeholder="Nom de la catégorie" />
+      <input [(ngModel)]="newCategoryDescription" name="categoryDescription" placeholder="Description de la catégorie" />
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <ul class="item-list">
+      <li *ngFor="let category of categories" class="category-row">
+        <div class="item-row">
+          <span>{{ category.name }}</span>
+          <button type="button" class="secondary" (click)="removeCategory(category.id)">Supprimer</button>
+        </div>
+        <p class="muted" *ngIf="category.description">{{ category.description }}</p>
+
+        <ul class="subcategory-list" *ngIf="subcategoriesFor(category.id).length">
+          <li *ngFor="let sub of subcategoriesFor(category.id)">
+            <span>{{ sub.name }}</span>
+            <button type="button" class="secondary" (click)="removeSubcategory(sub.id)">Supprimer</button>
+          </li>
+        </ul>
+
+        <form class="inline-form" (ngSubmit)="addSubcategory(category.id)">
+          <input
+            [(ngModel)]="newSubcategoryNameByCategory[category.id!]"
+            [name]="'subcategoryName' + category.id"
+            placeholder="Nouvelle sous-catégorie" />
+          <button type="submit">Ajouter la sous-catégorie</button>
+        </form>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Tags</h2>
+    <form class="inline-form" (ngSubmit)="addTag()">
+      <input [(ngModel)]="newTagName" name="tagName" placeholder="Nom du tag" />
+      <button type="submit">Ajouter</button>
+    </form>
+
+    <ul class="item-list">
+      <li *ngFor="let tag of tags">
+        <div class="item-row">
+          <span>#{{ tag.name }}</span>
+          <button type="button" class="secondary" (click)="removeTag(tag.id)">Supprimer</button>
+        </div>
+      </li>
+    </ul>
+  </section>
+</div>

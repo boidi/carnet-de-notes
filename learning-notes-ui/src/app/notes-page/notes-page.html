@@ -1,0 +1,85 @@
+<div class="status" *ngIf="statusMessage">{{ statusMessage }}</div>
+
+<section class="panel form-panel">
+  <h2>Créer une note</h2>
+  <form class="note-form" (ngSubmit)="saveNote()">
+    <div class="form-title-row">
+      <!-- <h3>{{ editingNoteId != null ? 'Éditer une note' : 'Créer une note' }}</h3> -->
+      <button *ngIf="editingNoteId != null" type="button" class="secondary" (click)="resetNoteForm()">Annuler</button>
+    </div>
+    <input [(ngModel)]="newNote.title" name="title" placeholder="Titre" required />
+    <textarea [(ngModel)]="newNote.content" name="content" placeholder="Contenu" rows="5" required></textarea>
+    <input [(ngModel)]="newNote.summary" name="summary" placeholder="Résumé" />
+
+    <label>
+      Catégorie
+      <select
+        [(ngModel)]="selectedCategoryOption"
+        name="category"
+        (ngModelChange)="onCategoryOptionChange()"
+        required>
+        <option value="" disabled>Choisissez une catégorie</option>
+        <option *ngFor="let category of categories" [value]="category.id">
+          {{ category.name }}
+        </option>
+        <option [value]="newCategoryOptionValue">+ Nouvelle catégorie…</option>
+      </select>
+    </label>
+
+    <div class="inline-form" *ngIf="creatingNewCategory">
+      <input [(ngModel)]="newCategoryName" name="inlineCategoryName" placeholder="Nom de la nouvelle catégorie" />
+      <input [(ngModel)]="newCategoryDescription" name="inlineCategoryDescription" placeholder="Description (optionnelle)" />
+      <button type="button" (click)="createInlineCategory()">Créer cette catégorie</button>
+    </div>
+
+    <label *ngIf="newNote.category_id">
+      Sous-catégorie (optionnel)
+      <select [(ngModel)]="newNote.subcategory_id" name="subcategory">
+        <option [ngValue]="null">Aucune</option>
+        <option *ngFor="let sub of subcategoryOptions" [ngValue]="sub.id">
+          {{ sub.name }}
+        </option>
+      </select>
+    </label>
+
+    <div class="tag-picker">
+      <label *ngFor="let tag of tags">
+        <input type="checkbox" [checked]="(newNote.tag_ids ?? []).includes(tag.id!)" (change)="toggleTag(tag.id!)" />
+        {{ tag.name }}
+      </label>
+    </div>
+
+    <button type="submit">Enregistrer dans la base</button>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>Notes enregistrées</h2>
+    <div class="filters">
+      <select [(ngModel)]="searchCategory" name="searchCategory">
+        <option value="">Toutes les catégories</option>
+        <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+      </select>
+      <select [(ngModel)]="searchTag" name="searchTag">
+        <option value="">Tous les tags</option>
+        <option *ngFor="let tag of tags" [value]="tag.id">{{ tag.name }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="note-card" *ngFor="let note of filteredNotes">
+    <div class="note-header">
+      <strong>{{ note.title }}</strong>
+      <div class="actions-row">
+        <button type="button" (click)="editNote(note)">Éditer</button>
+        <button type="button" class="secondary" (click)="removeNote(note.id)">Supprimer</button>
+      </div>
+    </div>
+    <p>{{ note.content }}</p>
+    <p class="muted" *ngIf="note.summary">{{ note.summary }}</p>
+    <p class="meta">Catégorie ID: {{ note.category_id }}</p>
+    <p class="meta" *ngIf="note.subcategory_id">Sous-catégorie ID: {{ note.subcategory_id }}</p>
+    <p class="meta" *ngIf="(note.tag_ids ?? []).length">Tags: {{ note.tag_ids?.join(', ') }}</p>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+
+Revoir le code existant et implémenter les modifications suivantes :
+
+Séparer les interfaces de gestion :
+- Une vue dédiée à la gestion des catégories et des tags.
+- Une vue distincte dédiée à la création et à l'édition des notes.
+Gestion indépendante des catégories :
+- Permettre la création, la modification et la suppression des catégories sans qu'il soit nécessaire de créer une note.
+- Association des notes aux catégories :
+Lors de la création d'une note, permettre à l'utilisateur :
+- de sélectionner une catégorie existante ;
+- ou de créer une nouvelle catégorie directement depuis le formulaire de création de note.
+- Chaque note doit être obligatoirement rattachée à une catégorie.
+Gestion des sous-catégories :
+- Ajouter la prise en charge des sous-catégories dans la base de données.
+Contraintes métier :
+- Une sous-catégorie doit être rattachée à une et une seule catégorie parente.
+- Une catégorie peut contenir zéro, une ou plusieurs sous-catégories.
+- Mise à jour du modèle de données et de l'interface :
+- Adapter le schéma de la base de données pour gérer la relation entre catégories, sous-catégories et notes.
+- Mettre à jour les formulaires et les écrans afin de refléter cette nouvelle organisation.
+

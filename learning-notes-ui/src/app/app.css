@@ -1,0 +1,53 @@
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: Inter, Arial, sans-serif;
+  color: #0f172a;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+}
+
+.hero {
+  background: linear-gradient(135deg, #ebe8e8, #d2d1e4);
+  color: #1e293b;
+  padding: 1.5rem;
+  border-radius: 18px;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 12px 32px rgba(100, 116, 139, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-bottom: 0.2rem;
+}
+
+.subtitle {
+  margin-top: 0.3rem;
+  opacity: 0.95;
+}
+
+.main-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.main-nav a {
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.main-nav a.active {
+  background: #ffffff;
+}

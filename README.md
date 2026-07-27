@@ -1,6 +1,6 @@
 # Learning Notes
 
-Application de prise de notes avec catégories et tags, composée d'un backend FastAPI (`backend/`) et d'un frontend Angular (`frontend/learning-notes-ui/`), reliés à une base SQLite (`learning_notes.db` à la racine du projet).
+Application de prise de notes avec catégories et tags, composée d'un backend FastAPI (`backend/`) et d'un frontend Angular (`learning-notes-ui/`), reliés à une base SQLite (`learning_notes.db` à la racine du projet).
 
 ## Lancer le backend
 
@@ -24,10 +24,10 @@ powershell -Command "Stop-Process -Id <PID> -Force"
 
 ## Lancer le frontend
 
-Depuis le dossier `frontend/learning-notes-ui/` :
+Depuis le dossier `learning-notes-ui/` :
 
 ```bash
-cd frontend/learning-notes-ui
+cd learning-notes-ui
 npm start
 ```
 
